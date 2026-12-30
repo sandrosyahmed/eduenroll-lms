@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduEnroll — Academy, Nursery &amp; Course Enrollment OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{--bg:#FAFAF9;--surface:#FFFFFF;--subtle:#EEF2FF;--border:#E0E7FF;--royal:#4338CA;--amber:#F59E0B;--ink:#1E1B4B;--muted:#5B5F82;--ok:#059669}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh;display:flex;overflow-x:hidden}
+    body.sb-open{overflow:hidden}
+    .sb-backdrop{display:none;position:fixed;inset:0;background:rgba(30,27,75,.6);backdrop-filter:blur(4px);z-index:900}
+    .sb-backdrop.open{display:block}
+    .sidebar{width:270px;flex-shrink:0;background:#1E1B4B;color:#F8FAFC;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:50}
+    .sb-head{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:var(--amber);color:#1E1B4B;display:grid;place-items:center}
+    .brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;line-height:1}
+    .brand-sub{font-size:10px;color:#FDE68A;font-weight:700}
+    .sb-close{display:none;width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;align-items:center;justify-content:center;cursor:pointer}
+    .sb-nav{padding:12px;flex:1;display:flex;flex-direction:column;gap:4px}
+    .nav-btn{width:100%;border:0;background:transparent;color:#C7D2FE;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:start}
+    .nav-btn.active{background:var(--royal);color:#fff;font-weight:800}
+    .sb-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#A5B4FC;display:flex;justify-content:space-between}
+    .main{flex:1;min-width:0;display:flex;flex-direction:column}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(250,250,249,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .topbar h1{margin:0;font-size:17px;font-weight:900}
+    .topbar small{font-size:11px;color:var(--muted);display:block}
+    .content{padding:18px 22px 86px;max-width:1380px;width:100%;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .prog{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .22s ease}
+    .prog:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(67,56,202,.12)}
+    .prog img{width:100%;height:155px;object-fit:cover;display:block}
+    .prog-b{padding:14px}
+    .btn{padding:8px 14px;border-radius:10px;border:0;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .btn-royal{background:var(--royal);color:#fff} .btn-sec{background:#fff;color:var(--ink);border:1px solid var(--border)} .btn-sm{padding:6px 10px;font-size:11px;border-radius:8px}
+    .badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;background:#FEF3C7;color:#92400E;display:inline-block}
+    .toasts{position:fixed;bottom:74px;inset-inline-end:20px;z-index:1200}
+    .toast{background:#1E1B4B;color:#fff;border-inline-start:4px solid var(--amber);padding:10px 16px;border-radius:11px;font-size:12px;font-weight:700}
+    .mob-btn{display:none}
+    @media(max-width:960px){.mob-btn,.sb-close{display:inline-flex}.sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:min(300px,86vw);z-index:950;transform:translateX(105%);transition:transform .24s ease}.sidebar.open{transform:translateX(0)}}
+  </style>
+</head>
+<body>
+<div class="sb-backdrop" id="sbBackdrop" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div class="brand"><div class="brand-mark"><i data-lucide="graduation-cap"></i></div><div><div class="brand-name">EduEnroll</div><div class="brand-sub">ACADEMY &amp; NURSERY OS</div></div></div>
+    <button class="sb-close" type="button" onclick="closeSidebar()"><i data-lucide="x"></i></button>
+  </div>
+  <nav class="sb-nav"><button class="nav-btn active"><i data-lucide="book-open"></i><span>البرامج والدفعات والتسجيل</span></button></nav>
+  <div class="sb-foot"><span>EduEnroll Open OS</span><a href="https://github.com/sandrosyahmed/eduenroll-lms" target="_blank" style="color:#FDE68A;text-decoration:none;font-weight:800">GitHub ↗</a></div>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-sec btn-sm mob-btn" type="button" onclick="toggleSidebar()"><i data-lucide="menu"></i></button>
+      <div><h1>البرامج التعليمية وتسجيل الطلاب — EduEnroll</h1><small>الحضانات والأكاديميات ومراكز التدريب · متابعة المقاعد والرسوم · Google Sheets</small></div>
+    </div>
+  </div>
+  <div class="content"><div class="grid" id="eduGrid"></div></div>
+</div>
+<div class="toasts" id="toastHost"></div>
+<script>
+const KEY='eduenroll_lms_v2';
+let state=JSON.parse(localStorage.getItem(KEY)||JSON.stringify({programs:[
+  {id:'E1',name:'دبلومة البرمجة والذكاء الاصطناعي للأطفال',enrolled:14,cap:20,fee:2400,img:'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80'},
+  {id:'E2',name:'برنامج مونتيسوري التأسيسي (حضانة)',enrolled:18,cap:20,fee:3100,img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80'},
+  {id:'E3',name:'كورس اللغة الإنجليزية التفاعلي (IELTS)',enrolled:11,cap:16,fee:1950,img:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80'},
+  {id:'E4',name:'ورشة الروبوتكس والطباعة ثلاثية الأبعاد',enrolled:9,cap:12,fee:2800,img:'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80'}
+]}));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;toastHost.appendChild(d);setTimeout(()=>d.remove(),2500);}
+function openSidebar(){sidebar.classList.add('open');sbBackdrop.classList.add('open');document.body.classList.add('sb-open');}
+function closeSidebar(){sidebar.classList.remove('open');sbBackdrop.classList.remove('open');document.body.classList.remove('sb-open');}
+function toggleSidebar(){sidebar.classList.contains('open')?closeSidebar():openSidebar();}
+function enroll(id){const p=state.programs.find(x=>x.id===id);if(p&&p.enrolled<p.cap){p.enrolled++;save();renderAll();toast(`🎓 تم تسجيل طالب جديد في "${p.name}"`);}}
+function renderAll(){
+  eduGrid.innerHTML=state.programs.map(p=>`<div class="prog"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="prog-b"><span class="badge">المقاعد: ${p.enrolled} / ${p.cap}</span><b style="display:block;margin:6px 0;font-size:14px">${p.name}</b><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="color:var(--royal);font-size:16px">${p.fee.toLocaleString()} ج</b><button class="btn btn-royal btn-sm" onclick="enroll('${p.id}')">+ تسجيل طالب</button></div></div></div>`).join('');
+  lucide.createIcons();
+}
+renderAll();
+</script>
+<script src="./nuvra-sheets-sync.js"></script>
+<script>if(window.NuvraCloudKit) NuvraCloudKit.mount({"slug":"edu-enroll","name":"EduEnroll","accent":"#4338CA","storagePrefix":"eduenroll","tabs":["Programs"]});</script>
+</body>
+</html>
